@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171817"><title>ARCHIVE 2031 — Organiser Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><span>APS KOTA · CLASS OF 2027</span><span class="status">ORGANISED ACCESS</span></header>
+<main>
+<section class="hero" style="min-height:300px;padding-top:52px">
+<p class="eyebrow">RESTRICTED ADMINISTRATION</p><h1>ARCHIVE <em>2031</em></h1>
+<p class="tagline">Master film upload portal.</p><div class="rule"></div>
+<p class="intro">For the authorised archive organising team only.</p>
+</section>
+<section class="panel" id="login-panel">
+<p class="eyebrow">ORGANISER SIGN-IN</p><h2>Secure access.</h2>
+<p class="muted">Sign in using the organiser account registered with the archive administrator.</p>
+<form id="login-form"><label>Email address<input id="email" type="email" autocomplete="email" required></label><button class="primary" type="submit">SEND SIGN-IN LINK</button></form>
+<p class="message" id="login-message" aria-live="polite"></p>
+</section>
+<section class="panel hidden" id="upload-panel">
+<div class="panel-head"><div><p class="eyebrow">MASTER VIDEO</p><h2>Upload final film.</h2></div><button id="signout" class="quiet" type="button">Sign out</button></div>
+<p class="muted">Upload one approved MP4 master film. The file is transferred in resumable 16 MB parts to private storage. This does not publish the video or unlock it early.</p>
+<form id="upload-form">
+<label>Final master MP4<input id="master-file" type="file" accept="video/mp4,.mp4" required></label>
+<button class="primary" id="upload-button" type="submit">UPLOAD MASTER FILM</button>
+</form>
+<progress id="upload-progress" max="100" value="0" class="upload-progress"></progress>
+<p id="upload-message" class="message" aria-live="polite"></p>
+<p class="fine">Only an account explicitly authorised by the archive administrator can upload. Do not upload raw individual clips here. Keep a separate offline backup of the approved master.</p>
+</section>
+<section class="closing"><p>One batch. One memory. One moment in time.</p><span>ARCHIVE 2031 · PRIVATE ORGANISER PORTAL</span></section>
+</main>
+<footer>ARCHIVE 2031 <span>APS KOTA · CLASS OF 2027</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="organiser.js"></script>
+</body></html>
