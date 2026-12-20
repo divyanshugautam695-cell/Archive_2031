@@ -120,6 +120,16 @@ export default {
     const ticket=await signTicket({sub:auth.user.id,email:auth.user.email.toLowerCase(),exp:Math.floor(Date.now()/1000)+600},env.TICKET_SECRET);
     return json({ticket,expiresIn:600},200,headers);
    }
+   if(url.pathname==="/api/admin/approval-status" && request.method==="GET"){
+    const auth=await requireUser(request,env); if(auth.error) return auth.error;
+    const isSchool=ids(env.ARCHIVE_SCHOOL_ADMIN_IDS).includes(auth.user.id);
+    const isOrganiser=ids(env.ARCHIVE_STUDENT_ORGANISER_IDS).includes(auth.user.id);
+    if(isSchool===isOrganiser) return json({error:"A uniquely assigned school or organiser approver account is required."},403,headers);
+    const email=String(url.searchParams.get("email")||"").trim().toLowerCase();
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({error:"Enter a valid student email address."},400,headers);
+    const row=await env.DB.prepare("SELECT school_approved_by, organiser_approved_by FROM viewer_approvals WHERE email=?").bind(email).first();
+    return json({schoolApproved:!!(row&&row.school_approved_by),organiserApproved:!!(row&&row.organiser_approved_by)},200,headers);
+   }
    if(url.pathname==="/api/admin/approve" && request.method==="POST"){
     const auth=await requireUser(request,env); if(auth.error) return auth.error;
     const isSchool=ids(env.ARCHIVE_SCHOOL_ADMIN_IDS).includes(auth.user.id);
