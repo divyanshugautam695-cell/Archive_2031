@@ -50,7 +50,7 @@ function cors(request, env) {
   const allowed=env.SITE_ORIGIN||"https://divyanshugautam695-cell.github.io";
   return {
     "access-control-allow-origin":origin===allowed?origin:allowed,
-    "access-control-allow-methods":"GET,POST,OPTIONS,HEAD",
+    "access-control-allow-methods":"GET,POST,PUT,OPTIONS,HEAD",
     "access-control-allow-headers":"Authorization,Content-Type,Range",
     "access-control-expose-headers":"Content-Length,Content-Range,Accept-Ranges,ETag",
     "vary":"Origin"
@@ -88,9 +88,10 @@ async function videoResponse(request, env, url) {
     extra["content-range"]="bytes "+start+"-"+end+"/"+asset.size;
   } else object=await env.ARCHIVE_BUCKET.get(VIDEO_KEY);
   if(!object) return new Response("The master film has not been uploaded.",{status:404});
+  const contentLength=status===206?Number(extra["content-range"].split("/")[0].split("-")[1])-Number(extra["content-range"].split("/")[0].split(" ")[1])+1:asset.size;
   const headers={
     ...cors(request,env),"content-type":"video/mp4","accept-ranges":"bytes",
-    "content-length":String(object.size),
+    "content-length":String(contentLength),
     "cache-control":"private, no-store","x-content-type-options":"nosniff",
     "content-disposition":"inline; filename=ARCHIVE2031_MASTER.mp4",
     "etag":object.httpEtag||asset.httpEtag||"",...extra
@@ -148,6 +149,13 @@ export default {
     if(!uploadId || !Number.isInteger(partNumber) || partNumber<1 || partNumber>10000) return json({error:"Invalid multipart upload part."},400,headers);
     const part=await env.ARCHIVE_BUCKET.resumeMultipartUpload(VIDEO_KEY,uploadId).uploadPart(partNumber,request.body);
     return json({partNumber,etag:part.etag},200,headers);
+   }
+   if(url.pathname==="/api/admin/upload/abort" && request.method==="POST"){
+    const auth=await requireUploader(request,env); if(auth.error) return auth.error;
+    const body=await request.json(),uploadId=String(body.uploadId||"");
+    if(!uploadId) return json({error:"Upload ID is required."},400,headers);
+    await env.ARCHIVE_BUCKET.resumeMultipartUpload(VIDEO_KEY,uploadId).abort();
+    return json({ok:true},200,headers);
    }
    if(url.pathname==="/api/admin/upload/complete" && request.method==="POST"){
     const auth=await requireUploader(request,env); if(auth.error) return auth.error;
