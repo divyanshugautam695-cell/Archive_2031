@@ -1,0 +1,22 @@
+name: Validate archive code
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [video-time-capsule]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check organiser.js
+          node --check approvals.js
+          node --check worker/src/index.js
+      - name: Check whitespace errors
+        run: git diff --check origin/main...HEAD
