@@ -126,7 +126,7 @@ export default {
     const isOrganiser=ids(env.ARCHIVE_STUDENT_ORGANISER_IDS).includes(auth.user.id);
     if(isSchool===isOrganiser) return json({error:"A uniquely assigned school or organiser approver account is required."},403,headers);
     const email=String(url.searchParams.get("email")||"").trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) return json({error:"Enter a valid student email address."},400,headers);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({error:"Enter a valid student email address."},400,headers);
     const row=await env.DB.prepare("SELECT school_approved_by, organiser_approved_by FROM viewer_approvals WHERE email=?").bind(email).first();
     return json({schoolApproved:!!(row&&row.school_approved_by),organiserApproved:!!(row&&row.organiser_approved_by)},200,headers);
    }
