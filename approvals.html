@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171817"><title>ARCHIVE 2031 — Viewer Approvals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><span>APS KOTA · CLASS OF 2027</span><span class="status">DUAL APPROVAL</span></header>
+<main>
+<section class="hero" style="min-height:300px;padding-top:52px">
+<p class="eyebrow">ARCHIVE GOVERNANCE</p><h1>ARCHIVE <em>2031</em></h1>
+<p class="tagline">Two approvals. One shared memory.</p><div class="rule"></div>
+<p class="intro">Viewer access is granted only after both the school and student organising team approve.</p>
+</section>
+<section class="panel" id="login-panel">
+<p class="eyebrow">ADMINISTRATOR SIGN-IN</p><h2>Authorised approvers only.</h2>
+<form id="login-form"><label>Administrator email<input id="login-email" type="email" autocomplete="email" required></label><button class="primary" type="submit">SEND SIGN-IN LINK</button></form>
+<p class="message" id="login-message" aria-live="polite"></p>
+</section>
+<section class="panel hidden" id="approval-panel">
+<div class="panel-head"><div><p class="eyebrow">VIEWER MANAGEMENT</p><h2>Approve a batch member.</h2></div><button class="quiet" id="signout" type="button">Sign out</button></div>
+<p class="muted">Enter the student's sign-in email. Your account's role is determined securely by the server. Each email needs one school approval and one student organiser approval.</p>
+<form id="approval-form">
+<label>Student sign-in email<input id="student-email" type="email" autocomplete="off" required placeholder="student@example.com"></label>
+<div class="approval-actions"><button class="primary" type="submit">RECORD MY APPROVAL</button><button class="quiet" id="revoke" type="button">REVOKE MY APPROVAL</button></div>
+</form>
+<div class="approval-status" id="approval-status" aria-live="polite">Look up an email to see approval progress.</div>
+<p class="message" id="approval-message" aria-live="polite"></p>
+</section>
+<section class="closing"><p>Access belongs to the batch, protected by the people responsible for it.</p><span>ARCHIVE 2031 · ADMINISTRATION</span></section>
+</main><footer>ARCHIVE 2031 <span>APS KOTA · CLASS OF 2027</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="approvals.js"></script>
+</body></html>
