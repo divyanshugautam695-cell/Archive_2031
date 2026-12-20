@@ -117,8 +117,8 @@ export default {
     if(!(await approved(auth.user.email,env))) return json({error:"This account is not approved for the archive."},403,headers);
     const asset=await env.ARCHIVE_BUCKET.head(VIDEO_KEY);
     if(!asset) return json({error:"The master film has not been uploaded yet."},404,headers);
-    const ticket=await signTicket({sub:auth.user.id,email:auth.user.email.toLowerCase(),exp:Math.floor(Date.now()/1000)+600},env.TICKET_SECRET);
-    return json({ticket,expiresIn:600},200,headers);
+    const ticket=await signTicket({sub:auth.user.id,email:auth.user.email.toLowerCase(),exp:Math.floor(Date.now()/1000)+7200},env.TICKET_SECRET);
+    return json({ticket,expiresIn:7200},200,headers);
    }
    if(url.pathname==="/api/admin/approval-status" && request.method==="GET"){
     const auth=await requireUser(request,env); if(auth.error) return auth.error;
