@@ -1,0 +1,8 @@
+create table if not exists public.entries(id uuid primary key default gen_random_uuid(),user_id uuid not null unique references auth.users(id) on delete cascade,student_name text not null check(char_length(student_name)<=80),class_section text check(char_length(class_section)<=30),dreams text not null check(char_length(dreams)<=3000),school_memory text check(char_length(school_memory)<=3000),letter text not null check(char_length(letter)<=5000),prediction text check(char_length(prediction)<=500),consent_confirmed boolean not null default false,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+alter table public.entries enable row level security;
+create policy "Students can read their own entry" on public.entries for select to authenticated using(auth.uid()=user_id);
+create policy "Students can create their own entry" on public.entries for insert to authenticated with check(auth.uid()=user_id and consent_confirmed=true);
+create policy "Students can update their own entry" on public.entries for update to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id and consent_confirmed=true);
+create or replace function public.set_updated_at() returns trigger language plpgsql as $$ begin new.updated_at=now(); return new; end; $$;
+create trigger entries_updated_at before update on public.entries for each row execute function public.set_updated_at();
+-- No public read policy. A 2031 release process must be separately designed, approved and tested.
