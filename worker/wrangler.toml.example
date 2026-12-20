@@ -1,0 +1,16 @@
+name = "archive-2031-api"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+
+[[r2_buckets]]
+binding = "ARCHIVE_BUCKET"
+bucket_name = "archive2031-master"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "archive2031-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+SITE_ORIGIN = "https://divyanshugautam695-cell.github.io"
+RELEASE_AT = "2031-01-01T00:00:00+05:30"
