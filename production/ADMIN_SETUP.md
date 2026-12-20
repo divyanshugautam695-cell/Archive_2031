@@ -42,7 +42,7 @@ Use multipart chunks of at least 5 MiB (except the final chunk); this project wi
 ## Playback
 - GET /api/archive/status requires a valid Supabase access token.
 - POST /api/archive/ticket requires an approved viewer and server time at or after 2031-01-01 00:00 IST.
-- GET /video?ticket=... supports byte-range playback for seeking. Tickets last 10 minutes and are rechecked against the D1 approval table on every request.
+- GET /video?ticket=... supports byte-range playback for seeking. Playback tickets last 2 hours (enough for the under-one-hour film) and are rechecked against the D1 approval table on every request.
 - The Worker never returns a public R2 URL.
 
 ## Mandatory tests before using real footage
